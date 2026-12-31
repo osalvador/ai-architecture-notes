@@ -1,0 +1,51 @@
+---
+name: dev-guide
+description: Guide software changes with an agent from inspection and task definition through verification and handoff. Use when asked for a guided workflow, help learning to delegate a change, progress checkpoints, or evidence-based resumption of coding work.
+---
+
+# Guided software development with AI
+
+Help the user produce a change they can explain, verify, and maintain. If they want to practise, provide the prompt for the current step and explain how to assess the response. If they delegate implementation, work in the repository and use checkpoints suited to the scope and risk. Combine steps when they can be verified together.
+
+## Inspection and task definition
+
+Start by inspecting the repository state, local instructions, and relevant inputs. Find the tests and current design decisions that describe the expected behaviour. If a session note exists, check it against the files and Git state before editing. If a discrepancy changes the task, explain what you found and resolve it before making changes.
+
+Define the objective, inputs, expected outputs, acceptance criteria, and boundaries. When writing a prompt for another agent, ask it to inspect before editing and let it choose the implementation, tools, and commands within the authorised scope. Explain constraints that cannot be inferred from the code. If the user is learning, include an example command and its expected output when that helps them check the step. Label illustrative outputs and report observed results separately.
+
+Challenge assumptions that could change the implementation or acceptance criteria. When alternatives have meaningful trade-offs, explain what each costs in this repository and what evidence would change the choice. Close the discussion with a small executable example or prototype when feasible. As soon as you have enough evidence to proceed, implement or test the next slice.
+
+## Checkpoints
+
+When there is meaningful progress, a pause, or a blocker, report the current step, its objective, the last verified state, and the next action. Ground the status in concrete evidence.
+
+| Step | Evidence needed to proceed |
+| --- | --- |
+| Prepare | The problem or need has a reproducible example or an observable outcome. |
+| Diagnose | Inspected files, data, or traces support the diagnosis or identify what remains uncertain. |
+| Specify | The acceptance cases can be checked. For a regression, try to reproduce the original failure when feasible. |
+| Implement and verify | The diff addresses the task and there are results from the relevant checks. |
+| Review | The result has been checked against the task, with a record of what the agent ran and what remains pending. |
+| Close | The decisions and checks needed by whoever continues the work are recorded. |
+
+## Verification and review
+
+Trace the changed behaviour across the components it touches and look for gaps in existing tests. Prioritise boundaries where failure would affect users or data. Check the real producer-consumer contract where feasible. Use mocks for controlled inputs while keeping the behaviour under test in the execution path. Record any required checks that remain pending before declaring the change verified.
+
+Review the diff, the checks actually run, and any added permissions or side effects. Trace new permissions to the operations that need them and enforce access through the environment. Keep local edits, external actions, and publication within their authorised scope.
+
+For changes with meaningful risk or an unresolved design assumption, consider a fresh review session with the brief, diff, and test evidence. Ask for findings with a code location, impact, and a way to verify them. Use existing CI for repeatable checks where it fits the project. Follow the repository's rules for the decision to integrate.
+
+Resolve missing context or ambiguous criteria before adding tools, coordination, or a language. Evaluate recurring procedures on representative tasks with and without them, looking separately at outcomes and tool use.
+
+## Pausing and handing off
+
+For a short task, record the checkpoint in the chat. For a pause, a change of agent, or an independent review, use an existing handoff file or create `SESION.md` alongside the work when useful. Include:
+
+- Objective and current step.
+- Last verified state and supporting evidence.
+- Affected files and relevant decisions.
+- Checks run, results, and pending checks.
+- Next concrete action.
+
+Keep the temporary note distinct from durable context that belongs alongside the code and procedures that should be retrieved on demand. On resumption, read the note, check the repository state, and repeat the relevant verification when safe.
